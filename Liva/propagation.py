@@ -1,15 +1,6 @@
 import numpy as np
 from collections.abc import Callable
 
-#def normal(rng:np.random.Generator, mu: int, sigma:int, size:int)->np.ndarray:
-#    """A function that samples numbers from a normal distribution"""
-#    return rng.normal(mu, sigma, size)
-
-#def poisson(rng:np.random.Generator, lamda:int, size: int) -> np.ndarray:
-  #  """A function that samples numbers from a poisson distribution"""
- #   return rng.poisson(lamda,size)
-
-
 #I want to make a function that makes montecarlo error propagation
 def montecarlo(rng, inputs:list, function: Callable, sample_size: int) -> np.ndarray:
     """This function propagates errors via the montecarlo method based on the given input distribution 
@@ -42,6 +33,16 @@ def montecarlo(rng, inputs:list, function: Callable, sample_size: int) -> np.nda
         elif distribution == "empirical":
             distribution, data = item
             values = rng.choice(data, sample_size)
+
+        else:
+            raise ValueError(f"Unknown distribution input: {distribution}")
+
+        results.append(values)
+
+    montecarlo_values = function(*results)
+    return montecarlo_values
+
+
 
 
 
