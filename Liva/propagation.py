@@ -12,7 +12,16 @@ def montecarlo(rng: np.random.Generator, inputs:list[tuple], function: Callable,
         function: The function which the data is expected to follow
         sample_size: Number of samples which are generated
     
-    Returns: Arrays with the propagated errors and values"""
+    Returns: Arrays with the propagated errors and values
+    
+    
+    Raises: ValueError: Unknown distribution input. 
+            Distribution need to be "normal, constant, poisson or empirical"
+            
+    Example: 
+           inputs = [("normal", 10, 0.1), ("normal", 35, 1) ]
+            rng = np.random.default_rng(42)
+            results = montecarlo(rng, inputs, range, 10000)      """
 
         results = []
 
