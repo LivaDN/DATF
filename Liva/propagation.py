@@ -7,21 +7,45 @@ def montecarlo(rng: np.random.Generator, inputs:list[tuple], function: Callable,
     and function
     
     Arguments in the function:
-        rng: Random Number Generator
-        input: The input distribution for the error propagation
-        function: The function which the data is expected to follow
-        sample_size: Number of samples which are generated
+        rng(np.random.Generator): Random number generator for sampling
+        
+        input(list[tuple]): The input distribution for the error propagation
+                            Supported distributions: 
+                            ("constant", value): One value for all samples
+
+                            ("normal", mu, sigma): A normal distribution with mu as 
+                            the mean and sigma as the standard deviation
+
+                            ("poisson", lam): A poisson distribution with parameter lamda
+
+                            ("empirical", data): A distribution with random samples from the data
+                                                set given
+
+
+
+        function(Callable): The function that uses the generated samples as input
+        sample_size(int): Number of samples which are generated
     
     Returns: Arrays with the propagated errors and values
     
     
     Raises: ValueError: Unknown distribution input. 
-            Distribution need to be "normal, constant, poisson or empirical"
+            Distribution need to be "normal, constant, poisson or empirical".
             
     Example: 
-           inputs = [("normal", 10, 0.1), ("normal", 35, 1) ]
+
+            def range(v:float, theta:float) -> float:
+    
+            g = 9.82 #m/s^2
+            theta_rad = np.deg2rad(theta)
+            return = (v**2 / g) * np.sin(2 * theta_rad)
+   
+           
+            inputs = [("normal", 10, 0.1), ("normal", 35, 1) ]
             rng = np.random.default_rng(42)
-            results = montecarlo(rng, inputs, range, 10000)      """
+            results = montecarlo(rng, inputs, range, 10000) 
+                 
+                     """
 
         results = []
 
