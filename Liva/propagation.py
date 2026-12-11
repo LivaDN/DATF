@@ -67,6 +67,10 @@ def montecarlo(rng: np.random.Generator, inputs:list[tuple], function: Callable,
                 distribution, data = item
                 values = rng.choice(data, sample_size)
 
+            elif distribution == "uniform":
+                distribution, minimum, maximum = item
+                values = rng.uniform(minimum, maximum, sample_size)
+
             else:
                 raise ValueError(f"Unknown distribution input: {distribution}")
 
