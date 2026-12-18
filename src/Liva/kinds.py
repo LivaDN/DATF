@@ -64,13 +64,13 @@ class RandomInput:
         ... #Unspecified input
 
 
-class Model(RandomInput): # By putting `RandomInput` in () we indicate to python that `Model` must follow its blueprint
-                          # This is called "inheritance"; `Model` is now a daugther class of `RandomInput`
-                          #   and we can use `RandomInput` when we type hint it. 
+class Model(RandomInput): 
+    
     def __init__(self, model: Callable[[np.random.Generator], Any]) -> None:
         self.model = model 
 
     def sample(self, rng: np.random.Generator) -> Any:
+        """This function makes a random number from a given function"""
         return self.model(rng) # when asking for a random number, return call the provided model function
 
 
